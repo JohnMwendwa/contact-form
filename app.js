@@ -2,7 +2,6 @@ const form = document.querySelector("form");
 const firstName = document.querySelector("#first-name");
 const lastName = document.querySelector("#last-name");
 const email = document.querySelector("#email");
-const queryType = document.querySelector("input[name='query-type']");
 const message = document.querySelector("#message");
 const consent = document.querySelector("#consent");
 const submitButton = document.querySelector("form button");
@@ -21,6 +20,11 @@ const successMessage = document.querySelector(".success__message");
 // Form validation
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+
+  // Read the selected option when the form is submitted.
+  const selectedQueryType = form.querySelector(
+    "input[name='query-type']:checked"
+  );
 
   // First Name
   if (firstName.value === "") {
@@ -53,7 +57,7 @@ form.addEventListener("submit", (e) => {
   }
 
   // Query Type
-  if (!queryType.checked) {
+  if (!selectedQueryType) {
     queryTypeError.textContent = "Please select a query type";
   } else {
     queryTypeError.textContent = "";
@@ -81,7 +85,7 @@ form.addEventListener("submit", (e) => {
     firstName.value &&
     lastName.value &&
     email.value &&
-    queryType.checked &&
+    selectedQueryType &&
     message.value &&
     consent.checked
   ) {
